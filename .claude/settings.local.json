@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(mysql:*)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/mysql:*)",
+      "Bash(php:*)",
+      "Bash(/Applications/XAMPP/xamppfiles/bin/php:*)",
+      "Read(//Applications/XAMPP/xamppfiles/logs/**)",
+      "Bash(composer:*)",
+      "Bash(chmod:*)",
+      "Bash(curl:*)",
+      "Read(//Applications/XAMPP/**)",
+      "Bash(sudo chown:*)",
+      "Bash(chown:*)",
+      "Bash(mkdir:*)",
+      "Read(//var/log/apache2/**)",
+      "Bash(open test-settings-navigation-final.php)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

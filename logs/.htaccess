@@ -1,0 +1,3 @@
+# Bloquer l'accès aux logs
+Order Deny,Allow
+Deny from all

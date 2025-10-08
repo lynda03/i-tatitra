@@ -1,0 +1,96 @@
+# I-Tatitra - Git Ignore File
+
+# Configuration files avec credentials
+config/database.php
+config/paypal.php
+config/email.php
+config/stripe.php
+
+# Uploads utilisateurs
+uploads/*
+!uploads/.htaccess
+
+# Cache
+cache/*
+!cache/.htaccess
+
+# Logs
+logs/*
+*.log
+!logs/.htaccess
+
+# Vendor et dependencies
+vendor/
+node_modules/
+
+# Fichiers de développement
+.vscode/
+.idea/
+*.sublime-*
+.DS_Store
+Thumbs.db
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Fichiers de test et debug (ne doivent pas être committés)
+test-*.php
+debug-*.php
+*-test.php
+*-debug.php
+quick-login*.php
+
+# Fichiers de maintenance temporaires
+fix-*.php
+analyze-*.php
+reset-*.php
+setup_*.php
+
+# Fichiers obsolètes
+*-old.php
+*-broken.php
+*-minimal.php
+*-backup.php
+
+# SQL dumps et backups
+*.sql
+!i_tatitra.sql
+backup-*.sql
+dump-*.sql
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Fichiers système
+.htaccess.backup
+phpinfo.php
+
+# Certificates et clés
+*.pem
+*.key
+*.crt
+
+# Documentation temporaire
+ANALYSE_*.md
+CORRECTIONS_*.md
+BUGS_TRACKING.md
+TOCORRECTLIST.md
+TODO_TEMP.md
+
+# NPM et build
+package-lock.json
+npm-debug.log
+yarn-error.log
+
+# Composer
+composer.lock
+
+# Tests temporaires
+test-*.html
+cleanup-tests.php
