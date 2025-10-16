@@ -14,20 +14,24 @@
 # php_value error_log /path/to/logs/php_errors.log
 
 # DÉVELOPPEMENT (commenter en prod):
-php_flag display_errors On
-php_flag display_startup_errors On
-php_value error_reporting E_ALL
-php_flag log_errors On
+# ATTENTION: php_flag/php_value ne fonctionnent PAS avec mod_fcgid
+# Utilisez php.ini ou .user.ini à la place
+# php_flag display_errors On
+# php_flag display_startup_errors On
+# php_value error_reporting E_ALL
+# php_flag log_errors On
 
 # =====================================================
 # PERFORMANCE
 # =====================================================
 
 # Limites PHP
-php_value memory_limit 256M
-php_value max_execution_time 300
-php_value upload_max_filesize 10M
-php_value post_max_size 10M
+# ATTENTION: php_value ne fonctionne PAS avec mod_fcgid
+# Configurez ces valeurs dans php.ini
+# php_value memory_limit 256M
+# php_value max_execution_time 300
+# php_value upload_max_filesize 10M
+# php_value post_max_size 10M
 
 # Compression GZIP
 <IfModule mod_deflate.c>
@@ -56,10 +60,10 @@ php_value post_max_size 10M
 ServerSignature Off
 
 # Désactiver l'affichage des répertoires
-Options -Indexes
+Options -Indexes +FollowSymLinks
 
-# Désactiver le suivi de liens symboliques
-Options -FollowSymLinks
+# Note: +FollowSymLinks est nécessaire pour RewriteRule
+# En production, utilisez Options -Indexes +SymLinksIfOwnerMatch pour plus de sécurité
 
 # Protection contre les injections
 <IfModule mod_rewrite.c>
@@ -118,31 +122,28 @@ Options -FollowSymLinks
 # PROTECTION FICHIERS SENSIBLES
 # =====================================================
 
-# Bloquer l'accès aux fichiers sensibles
+# Bloquer l'accès aux fichiers sensibles (Apache 2.4+ syntax)
 <FilesMatch "\.(env|log|sql|md|json|lock|git|gitignore|htaccess|htpasswd|ini|sh|bak|swp|dist|example)$">
-    Order Deny,Allow
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Bloquer l'accès aux fichiers commençant par un point
 <FilesMatch "^\.">
-    Order Deny,Allow
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Protéger les fichiers de configuration
 <FilesMatch "(composer\.(json|lock)|package(-lock)?\.json|\.env.*|config\.php|database\.php)$">
-    Order Deny,Allow
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Bloquer l'accès aux fichiers de test et debug
 <FilesMatch "(test|debug|setup|check-config|phpinfo).*\.php$">
-    Order Deny,Allow
-    Deny from all
     # Autoriser uniquement depuis localhost en dev
-    # Allow from 127.0.0.1
-    # Allow from ::1
+    <RequireAny>
+        Require ip 127.0.0.1
+        Require ip ::1
+    </RequireAny>
 </FilesMatch>
 
 # =====================================================

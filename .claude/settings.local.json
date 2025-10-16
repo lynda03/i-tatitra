@@ -15,7 +15,8 @@
       "Bash(chown:*)",
       "Bash(mkdir:*)",
       "Read(//var/log/apache2/**)",
-      "Bash(open test-settings-navigation-final.php)"
+      "Bash(open test-settings-navigation-final.php)",
+      "Bash(npm install)"
     ],
     "deny": [],
     "ask": []

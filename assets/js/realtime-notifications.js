@@ -15,11 +15,6 @@ class RealtimeNotifications {
      * Initialise la connexion SSE
      */
     connect() {
-        // TEMPORAIREMENT DÉSACTIVÉ - Le fichier realtime.php n'existe pas encore
-        console.log('Notifications temps réel temporairement désactivées');
-        return;
-
-        /*
         if (this.eventSource) {
             this.disconnect();
         }
@@ -83,7 +78,6 @@ class RealtimeNotifications {
             console.error('Failed to create EventSource:', error);
             this.reconnect();
         }
-        */
     }
 
     /**

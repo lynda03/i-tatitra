@@ -1,0 +1,10 @@
+# Protection du dossier uploads
+# Autoriser seulement les fichiers images, PDF et documents
+
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Bloquer l'accès aux fichiers exécutables
+Options -ExecCGI
