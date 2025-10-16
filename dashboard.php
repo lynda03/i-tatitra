@@ -177,60 +177,81 @@ $pageTitle = 'Tableau de bord - I-Tatitra';
 $showNavigation = true;
 ?>
 
+<!-- Include 3D Dashboard Styles and Scripts -->
+<link href="<?php echo ASSETS_URL; ?>/css/dashboard-3d.css" rel="stylesheet">
+<link href="<?php echo ASSETS_URL; ?>/css/instructor-3d.css" rel="stylesheet">
+<script src="<?php echo ASSETS_URL; ?>/js/dashboard-3d-animations.js" defer></script>
+
 <?php include 'views/layouts/header.php'; ?>
 
-<main class="flex-1 bg-slate-50 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- En-tête de bienvenue -->
-        <div class="mb-8">
-            <div class="bg-gradient-to-r from-primary-500 via-primary-600 to-violet-600 rounded-2xl p-8 text-white relative overflow-hidden">
-                <!-- Pattern décoratif -->
-                <div class="absolute inset-0 opacity-10">
-                    <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <defs>
-                            <pattern id="dashboard-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/>
-                            </pattern>
-                        </defs>
-                        <rect width="100" height="100" fill="url(#dashboard-grid)"/>
-                    </svg>
-                </div>
-                
-                <div class="relative">
-                    <div class="flex items-center justify-between flex-wrap gap-4">
-                        <div>
-                            <h1 class="text-3xl font-bold mb-2">
+<main class="flex-1 relative overflow-hidden">
+    <!-- Animated Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50"></div>
+
+    <!-- Floating Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="floating-element absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-full blur-3xl" style="animation: float 15s ease-in-out infinite;"></div>
+        <div class="floating-element absolute top-40 right-20 w-96 h-96 bg-gradient-to-br from-indigo-400/20 to-purple-400/20 rounded-full blur-3xl" style="animation: float 20s ease-in-out 2s infinite;"></div>
+        <div class="floating-element absolute bottom-20 left-1/3 w-80 h-80 bg-gradient-to-br from-green-400/20 to-teal-400/20 rounded-full blur-3xl" style="animation: float 18s ease-in-out 4s infinite;"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- En-tête de bienvenue avec 3D -->
+        <div class="mb-12 reveal-on-scroll">
+            <div class="hero-gradient-student rounded-3xl p-10 text-white relative overflow-hidden shadow-2xl">
+                <!-- Animated particles container -->
+                <div class="absolute inset-0 overflow-hidden opacity-20" id="particles-container"></div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between flex-wrap gap-6">
+                        <div class="max-w-2xl">
+                            <div class="inline-block mb-4">
+                                <span class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-sm font-semibold shadow-glass">
+                                    <i class="fas fa-graduation-cap mr-2"></i>Espace Étudiant
+                                </span>
+                            </div>
+                            <h1 class="text-4xl md:text-5xl font-bold mb-4">
                                 Bonjour <?php echo Security::escapeOutput($userName); ?> ! 👋
                             </h1>
-                            <p class="text-primary-100 text-lg">
+                            <p class="text-blue-100 text-xl leading-relaxed">
                                 Prêt à continuer votre apprentissage du code de la route ?
                             </p>
                         </div>
-                        
-                        <!-- Actions rapides -->
-                        <div class="flex flex-wrap gap-3">
-                            <a href="<?php echo BASE_URL; ?>/cours.php" class="btn-accent">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                                </svg>
-                                Continuer les cours
+
+                        <!-- Actions rapides avec 3D -->
+                        <div class="flex flex-wrap gap-4">
+                            <a href="<?php echo BASE_URL; ?>/cours.php" class="btn-3d group bg-white/20 backdrop-blur-sm border-2 border-white/30 text-white px-6 py-4 rounded-2xl font-medium shadow-lg hover:shadow-xl transition-all flex items-center gap-3">
+                                <div class="p-2 bg-white/20 rounded-xl">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                    </svg>
+                                </div>
+                                <span>Continuer les cours</span>
                             </a>
-                            <a href="<?php echo BASE_URL; ?>/examens.php" class="btn-outline text-white border-white hover:bg-white hover:text-primary-600">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                                Examen blanc
+                            <a href="<?php echo BASE_URL; ?>/examens.php" class="btn-3d group bg-white text-blue-600 px-6 py-4 rounded-2xl font-medium shadow-lg hover:shadow-xl transition-all flex items-center gap-3">
+                                <div class="p-2 bg-blue-50 rounded-xl">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </div>
+                                <span>Examen blanc</span>
                             </a>
                         </div>
                     </div>
                 </div>
-                
-                <!-- Éléments décoratifs -->
-                <div class="absolute top-4 right-4 w-16 h-16 bg-accent-400 bg-opacity-30 rounded-full animate-pulse"></div>
-                <div class="absolute bottom-4 right-20 w-8 h-8 bg-secondary-400 bg-opacity-40 rounded-full"></div>
             </div>
         </div>
+
+        <script>
+        // Create particles for student hero section
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('particles-container');
+            if (container && typeof DashboardAnimations !== 'undefined') {
+                DashboardAnimations.createParticles(container, 30);
+            }
+        });
+        </script>
 
         <!-- Statistiques principales -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">

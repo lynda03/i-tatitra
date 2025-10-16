@@ -183,27 +183,54 @@ try {
 include 'views/layouts/header.php';
 ?>
 
+<!-- Include 3D Dashboard Styles and Scripts -->
+<link href="<?php echo ASSETS_URL; ?>/css/dashboard-3d.css" rel="stylesheet">
+<link href="<?php echo ASSETS_URL; ?>/css/instructor-3d.css" rel="stylesheet">
+<script src="<?php echo ASSETS_URL; ?>/js/dashboard-3d-animations.js" defer></script>
+
 <!-- Contenu principal avec flex-1 pour prendre tout l'espace disponible -->
-<div class="flex-1 bg-gray-50">
-    <!-- Header -->
-    <div class="bg-white shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 py-6">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Administration I-Tatitra</h1>
-                    <p class="text-gray-600 mt-1">Vue d'ensemble de la plateforme</p>
-                </div>
-                <div class="flex space-x-4">
-                    <a href="admin/monitoring-dashboard.php" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
-                        <i class="fas fa-chart-line mr-2"></i>Monitoring
-                    </a>
-                    <a href="tests/" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
-                        <i class="fas fa-vial mr-2"></i>Tests
-                    </a>
+<div class="flex-1 relative overflow-hidden">
+    <!-- Animated Background with Gradient Mesh -->
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50"></div>
+
+    <!-- Floating Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="floating-bg-element floating-bg-element-1"></div>
+        <div class="floating-bg-element floating-bg-element-2"></div>
+        <div class="floating-bg-element floating-bg-element-3"></div>
+    </div>
+
+    <div class="relative">
+        <!-- Hero Header -->
+        <div class="hero-gradient-admin text-white shadow-2xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div class="reveal-on-scroll">
+                        <div class="inline-block mb-3">
+                            <span class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white text-sm font-semibold shadow-lg">
+                                <i class="fas fa-shield-alt mr-2"></i>Administration
+                            </span>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-bold mb-3">
+                            Tableau de bord Administrateur
+                        </h1>
+                        <p class="text-indigo-100 text-lg max-w-2xl">
+                            Vue d'ensemble complète de la plateforme I-Tatitra
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="admin/monitoring-dashboard.php" class="btn-3d group bg-white/20 backdrop-blur-sm border-2 border-white/30 text-white px-6 py-3 rounded-2xl font-medium shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Monitoring</span>
+                        </a>
+                        <a href="tests/" class="btn-3d group bg-white/20 backdrop-blur-sm border-2 border-white/30 text-white px-6 py-3 rounded-2xl font-medium shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+                            <i class="fas fa-vial"></i>
+                            <span>Tests</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
     <!-- Navigation admin -->
     <div class="bg-white border-b">
@@ -233,58 +260,85 @@ include 'views/layouts/header.php';
 
     <!-- Contenu principal -->
     <div class="max-w-7xl mx-auto px-4 py-8">
-        <!-- Statistiques principales -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div class="bg-white rounded-lg shadow p-6">
-                <div class="flex items-center">
-                    <div class="p-3 bg-blue-100 rounded-full">
-                        <i class="fas fa-users text-blue-600 text-xl"></i>
-                    </div>
-                    <div class="ml-4">
-                        <p class="text-sm text-gray-600">Utilisateurs totaux</p>
-                        <p class="text-2xl font-bold text-blue-600 stats-total-users"><?php echo number_format($stats['total_users']); ?></p>
-                        <p class="text-xs text-green-600 stats-new-users-week">+<?php echo $stats['new_users_week']; ?> cette semaine</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="bg-white rounded-lg shadow p-6">
-                <div class="flex items-center">
-                    <div class="p-3 bg-green-100 rounded-full">
-                        <i class="fas fa-book text-green-600 text-xl"></i>
-                    </div>
-                    <div class="ml-4">
-                        <p class="text-sm text-gray-600">Cours disponibles</p>
-                        <p class="text-2xl font-bold text-green-600 stats-total-courses"><?php echo number_format($stats['total_courses']); ?></p>
-                        <p class="text-xs text-gray-500 stats-total-quizzes"><?php echo number_format($stats['total_quizzes']); ?> quiz</p>
+        <!-- Statistiques principales avec 3D Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <div class="stat-card-3d stat-card-blue">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-lg">
+                                <i class="fas fa-users text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 font-medium">Utilisateurs</p>
+                                <p class="text-3xl font-bold text-gray-900" data-counter="<?php echo $stats['total_users']; ?>">0</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">
+                                +<?php echo $stats['new_users_week']; ?>
+                            </span>
+                            <span class="text-xs text-gray-500">cette semaine</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            
-            <div class="bg-white rounded-lg shadow p-6">
-                <div class="flex items-center">
-                    <div class="p-3 bg-yellow-100 rounded-full">
-                        <i class="fas fa-euro-sign text-yellow-600 text-xl"></i>
-                    </div>
-                    <div class="ml-4">
-                        <p class="text-sm text-gray-600">Revenus du mois</p>
-                        <p class="text-2xl font-bold text-yellow-600 stats-monthly-revenue"><?php echo number_format($stats['monthly_revenue'], 2); ?>€</p>
-                        <p class="text-xs text-gray-500 stats-active-subscriptions"><?php echo $stats['active_subscriptions']; ?> abonnements</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="bg-white rounded-lg shadow p-6">
-                <div class="flex items-center">
-                    <div class="p-3 <?php echo $stats['critical_alerts'] > 0 ? 'bg-red-100' : 'bg-green-100'; ?> rounded-full stats-system-container">
-                        <i class="fas fa-shield-alt <?php echo $stats['critical_alerts'] > 0 ? 'text-red-600' : 'text-green-600'; ?> text-xl stats-system-icon"></i>
-                    </div>
-                    <div class="ml-4">
-                        <p class="text-sm text-gray-600">Système</p>
-                        <p class="text-2xl font-bold <?php echo $stats['critical_alerts'] > 0 ? 'text-red-600' : 'text-green-600'; ?> stats-system-status">
-                            <?php echo $stats['critical_alerts'] > 0 ? $stats['critical_alerts'] . ' alertes' : 'OK'; ?>
+
+            <div class="stat-card-3d stat-card-green">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-3 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl shadow-lg">
+                                <i class="fas fa-book text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 font-medium">Cours</p>
+                                <p class="text-3xl font-bold text-gray-900" data-counter="<?php echo $stats['total_courses']; ?>">0</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500">
+                            <span class="font-semibold text-gray-700"><?php echo number_format($stats['total_quizzes']); ?></span> quiz disponibles
                         </p>
-                        <p class="text-xs text-gray-500 stats-active-today"><?php echo $stats['active_users_today']; ?> actifs aujourd'hui</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card-3d stat-card-yellow">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-3 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl shadow-lg">
+                                <i class="fas fa-euro-sign text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 font-medium">Revenus</p>
+                                <p class="text-3xl font-bold text-gray-900" data-counter="<?php echo $stats['monthly_revenue']; ?>" data-counter-format="currency">0€</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500">
+                            <span class="font-semibold text-gray-700"><?php echo $stats['active_subscriptions']; ?></span> abonnements actifs
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card-3d <?php echo $stats['critical_alerts'] > 0 ? 'stat-card-red' : 'stat-card-green'; ?>">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-3 bg-gradient-to-br from-<?php echo $stats['critical_alerts'] > 0 ? 'red' : 'green'; ?>-500 to-<?php echo $stats['critical_alerts'] > 0 ? 'red' : 'green'; ?>-600 rounded-2xl shadow-lg stats-system-container">
+                                <i class="fas fa-shield-alt text-white text-2xl stats-system-icon"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600 font-medium">Système</p>
+                                <p class="text-3xl font-bold text-gray-900 stats-system-status">
+                                    <?php echo $stats['critical_alerts'] > 0 ? $stats['critical_alerts'] . ' alertes' : 'OK'; ?>
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 stats-active-today">
+                            <span class="font-semibold text-gray-700"><?php echo $stats['active_users_today']; ?></span> actifs aujourd'hui
+                        </p>
                     </div>
                 </div>
             </div>
@@ -313,12 +367,12 @@ include 'views/layouts/header.php';
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Utilisateurs récents -->
-            <div class="bg-white rounded-lg shadow">
-                <div class="p-6 border-b">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+            <!-- Utilisateurs récents avec style amélioré -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+                <div class="p-6 border-b border-gray-100">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-xl font-semibold text-gray-900">Nouveaux Utilisateurs</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Nouveaux Utilisateurs</h2>
                         <a href="admin.php?action=users" class="text-indigo-600 hover:text-indigo-800 text-sm">Voir tout</a>
                     </div>
                 </div>
@@ -358,11 +412,11 @@ include 'views/layouts/header.php';
                 </div>
             </div>
 
-            <!-- Cours populaires -->
-            <div class="bg-white rounded-lg shadow">
-                <div class="p-6 border-b">
+            <!-- Cours populaires avec style amélioré -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+                <div class="p-6 border-b border-gray-100">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-xl font-semibold text-gray-900">Cours Populaires</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Cours Populaires</h2>
                         <a href="admin.php?action=courses" class="text-indigo-600 hover:text-indigo-800 text-sm">Gérer</a>
                     </div>
                 </div>
@@ -395,10 +449,10 @@ include 'views/layouts/header.php';
 
         <!-- Revenus et Alertes -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-            <!-- Revenus -->
-            <div class="bg-white rounded-lg shadow">
-                <div class="p-6 border-b">
-                    <h2 class="text-xl font-semibold text-gray-900">Revenus (6 derniers mois)</h2>
+            <!-- Graphique des revenus -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+                <div class="p-6 border-b border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800">Revenus (6 derniers mois)</h2>
                 </div>
                 <div class="p-6">
                     <?php if (empty($revenue_data)): ?>
@@ -426,10 +480,10 @@ include 'views/layouts/header.php';
             </div>
 
             <!-- Alertes système -->
-            <div class="bg-white rounded-lg shadow">
-                <div class="p-6 border-b">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+                <div class="p-6 border-b border-gray-100">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-xl font-semibold text-gray-900">Alertes Système</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Alertes Système</h2>
                         <a href="admin/monitoring-dashboard.php" class="text-indigo-600 hover:text-indigo-800 text-sm">Monitoring</a>
                     </div>
                 </div>
@@ -469,11 +523,13 @@ include 'views/layouts/header.php';
         </div>
 
         <!-- Actions rapides -->
-        <div class="mt-8 bg-white rounded-lg shadow p-6">
+        <div class="mt-8 bg-white rounded-xl shadow-lg p-6 transform transition-all duration-300">
             <h2 class="text-xl font-semibold text-gray-900 mb-6">Administration</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                <a href="admin.php?action=users" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50 transition">
-                    <i class="fas fa-users text-indigo-600 text-2xl mb-2"></i>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <a href="admin.php?action=users" class="group flex flex-col items-center p-4 border-2 border-transparent rounded-xl hover:border-indigo-100 hover:bg-indigo-50 transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center mb-3 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-users text-indigo-600 text-xl"></i>
+                    </div>
                     <span class="text-sm font-medium text-gray-900">Utilisateurs</span>
                 </a>
                 <a href="admin.php?action=courses" class="flex flex-col items-center p-4 border rounded-lg hover:bg-gray-50 transition">
@@ -501,7 +557,22 @@ include 'views/layouts/header.php';
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
+// Animation des cartes au chargement
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.stats-card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = `opacity 0.5s ease-out ${index * 0.1}s, transform 0.5s ease-out ${index * 0.1}s`;
+        setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 100);
+    });
+});
+
 // Auto-refresh des statistiques toutes les 30 secondes
 function refreshStats() {
     fetch('api/admin.php')

@@ -1,0 +1,479 @@
+/**
+ * Universal Dashboard 3D Styles
+ * Applies to Admin, Student, and Instructor dashboards
+ */
+
+/* ============================================
+   Stat Cards with 3D Effects
+   ============================================ */
+
+.stat-card-3d {
+    position: relative;
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow: hidden;
+}
+
+.stat-card-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--card-color, #6366f1), var(--card-color-end, #8b5cf6));
+    border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.stat-card-3d:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 20px 40px -15px rgba(0, 0, 0, 0.2),
+        0 10px 20px -10px var(--card-shadow, rgba(99, 102, 241, 0.3));
+}
+
+/* Different stat card colors */
+.stat-card-blue {
+    --card-color: #3b82f6;
+    --card-color-end: #2563eb;
+    --card-shadow: rgba(59, 130, 246, 0.3);
+}
+
+.stat-card-green {
+    --card-color: #10b981;
+    --card-color-end: #059669;
+    --card-shadow: rgba(16, 185, 129, 0.3);
+}
+
+.stat-card-purple {
+    --card-color: #8b5cf6;
+    --card-color-end: #7c3aed;
+    --card-shadow: rgba(139, 92, 246, 0.3);
+}
+
+.stat-card-yellow {
+    --card-color: #f59e0b;
+    --card-color-end: #d97706;
+    --card-shadow: rgba(245, 158, 11, 0.3);
+}
+
+.stat-card-red {
+    --card-color: #ef4444;
+    --card-color-end: #dc2626;
+    --card-shadow: rgba(239, 68, 68, 0.3);
+}
+
+/* ============================================
+   Dashboard Cards with Tilt Effect
+   ============================================ */
+
+.dashboard-card-3d {
+    position: relative;
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow:
+        0 10px 15px -3px rgba(0, 0, 0, 0.1),
+        0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    will-change: transform;
+}
+
+.dashboard-card-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+}
+
+/* ============================================
+   Hero Gradient Backgrounds
+   ============================================ */
+
+.hero-gradient-admin {
+    background: linear-gradient(135deg,
+        #667eea 0%,
+        #764ba2 50%,
+        #f093fb 100%
+    );
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+.hero-gradient-student {
+    background: linear-gradient(135deg,
+        #4facfe 0%,
+        #00f2fe 50%,
+        #43e97b 100%
+    );
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+.hero-gradient-instructor {
+    background: linear-gradient(135deg,
+        #fa709a 0%,
+        #fee140 50%,
+        #30cfd0 100%
+    );
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ============================================
+   Glass Morphism Cards
+   ============================================ */
+
+.glass-dashboard-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow:
+        0 8px 32px 0 rgba(31, 38, 135, 0.15),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+    border-radius: 1.5rem;
+}
+
+/* ============================================
+   Action Cards with Hover
+   ============================================ */
+
+.action-card-hover {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 2px solid transparent;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+}
+
+.action-card-hover:hover {
+    border-color: rgba(99, 102, 241, 0.2);
+    background: rgba(99, 102, 241, 0.05);
+    transform: translateY(-4px);
+}
+
+.action-card-hover .action-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ============================================
+   Progress Bars with Gradient
+   ============================================ */
+
+.progress-bar-animated {
+    width: 100%;
+    height: 0.5rem;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-animated .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    border-radius: 9999px;
+    transition: width 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ============================================
+   Floating Background Elements
+   ============================================ */
+
+.floating-bg-element {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.floating-bg-element-1 {
+    top: 10%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    animation-delay: 0s;
+}
+
+.floating-bg-element-2 {
+    top: 50%;
+    right: 10%;
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    animation-delay: 3s;
+}
+
+.floating-bg-element-3 {
+    bottom: 10%;
+    left: 30%;
+    width: 350px;
+    height: 350px;
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    animation-delay: 6s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(20px, -20px) scale(1.1);
+    }
+    50% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    75% {
+        transform: translate(20px, 20px) scale(1.05);
+    }
+}
+
+/* ============================================
+   Data Visualization Cards
+   ============================================ */
+
+.data-viz-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.data-viz-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   User List Cards
+   ============================================ */
+
+.user-list-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.user-list-card:hover {
+    background: #f8fafc;
+    transform: translateX(4px);
+}
+
+.user-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* ============================================
+   Alert Cards
+   ============================================ */
+
+.alert-card {
+    border-left: 4px solid;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+.alert-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.alert-critical {
+    border-color: #ef4444;
+    background: #fef2f2;
+}
+
+.alert-warning {
+    border-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.alert-info {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+/* ============================================
+   Quick Action Buttons
+   ============================================ */
+
+.quick-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 10px 20px -5px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    border: none;
+    cursor: pointer;
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -5px rgba(102, 126, 234, 0.6);
+}
+
+.quick-action-btn:active {
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   Skeleton Loading
+   ============================================ */
+
+.skeleton-loader {
+    background: linear-gradient(
+        90deg,
+        #f0f0f0 25%,
+        #e0e0e0 50%,
+        #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 0.5rem;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 768px) {
+    .stat-card-3d,
+    .dashboard-card-3d {
+        padding: 1.25rem;
+    }
+
+    .dashboard-card-3d:hover {
+        transform: none;
+    }
+
+    .floating-bg-element {
+        width: 200px !important;
+        height: 200px !important;
+    }
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .stat-card-3d:hover,
+    .dashboard-card-3d:hover,
+    .action-card-hover:hover {
+        transform: none !important;
+    }
+
+    .floating-bg-element {
+        animation: none !important;
+    }
+}
+
+/* ============================================
+   Dark Mode Support
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    .stat-card-3d,
+    .dashboard-card-3d,
+    .data-viz-card {
+        background: #1f2937;
+        color: #f3f4f6;
+    }
+
+    .glass-dashboard-card {
+        background: rgba(31, 41, 55, 0.75);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .user-list-card:hover {
+        background: #374151;
+    }
+
+    .progress-bar-animated {
+        background: #374151;
+    }
+}
