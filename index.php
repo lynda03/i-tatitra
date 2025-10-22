@@ -1,9 +1,17 @@
-<?php
+ <?php
+// Activer l'affichage des erreurs
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 require_once 'config/constants.php';
 require_once 'config/session.php';
 require_once 'utils/Security.php';
 
-SessionManager::start();
+try {
+    SessionManager::start();
+} catch (Exception $e) {
+    die('Erreur de session: ' . $e->getMessage());
+}
 
 $pageTitle = 'I-Tatitra - Apprentissage du code de la route en ligne';
 $pageDescription = 'Plateforme moderne d\'apprentissage du code de la route. Cours interactifs, examens blancs et suivi personnalisé pour tous les types de permis.';

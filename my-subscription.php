@@ -1,17 +1,14 @@
 <?php
 // Page de gestion de l'abonnement utilisateur
-session_start();
 require_once 'config/constants.php';
 require_once 'config/session.php';
 require_once 'config/database.php';
 
-// Vérifier l'authentification
-if (!isset($_SESSION['user_id'])) {
-    header('Location: login.php');
-    exit();
-}
+// Démarrer la session et vérifier l'authentification
+SessionManager::start();
+SessionManager::requireAuth();
 
-$user_id = $_SESSION['user_id'];
+$user_id = SessionManager::getUserId();
 $db = Database::getInstance();
 
 $pageTitle = 'Mon abonnement - I-Tatitra';

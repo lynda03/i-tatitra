@@ -1,6 +1,7 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+// Debug - À commenter en production
+// error_reporting(E_ALL);
+// ini_set('display_errors', 1);
 
 require_once 'config/constants.php';
 require_once 'config/database.php';
